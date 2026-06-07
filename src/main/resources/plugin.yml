@@ -1,0 +1,20 @@
+name: Areport
+version: '${version}'
+main: Areport.areport.Areport
+api-version: '1.21.4'
+load: POSTWORLD
+commands:
+  report:
+    description: Report an online player to staff through Discord.
+    usage: /report <player_name> [reason]
+  reportlist:
+    description: Open the active player reports GUI.
+    usage: /reportlist
+    permission: areport.reportlist
+permissions:
+  areport.reportlist:
+    description: Allows staff to open the report list.
+    default: op
+  areport.review:
+    description: Allows staff to mark reports as reviewed.
+    default: op

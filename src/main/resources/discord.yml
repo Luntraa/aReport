@@ -1,0 +1,48 @@
+# ==================================================== #
+#                 Areport | Discord                   #
+# ==================================================== #
+#
+# Bu dosya Discord webhook embed görünümünü kontrol eder.
+# Renkler HEX formatındadır. Örnek: "#ED4245"
+#
+# Kullanılabilir değişkenler:
+# {reporter}       - Raporu gönderen oyuncu adı
+# {reporter_uuid}  - Raporu gönderen oyuncu UUID
+# {reported}       - Raporlanan oyuncu adı
+# {reported_uuid}  - Raporlanan oyuncu UUID
+# {reason}         - Rapor sebebi
+# {timestamp}      - ISO zaman damgası
+
+embed-states:
+  new-report:
+    enabled: true
+    color: "#ED4245"
+    author:
+      name: "Areport Güvenlik Merkezi"
+      icon_url: "https://cdn-icons-png.flaticon.com/512/1828/1828843.png"
+    title: "🚨 Yeni Oyuncu Raporu"
+    thumbnail_url: "https://cravatar.eu/helmhead/{reported}/128.png"
+    description: |
+      Sunucuda yeni bir oyuncu raporu oluşturuldu.
+      Lütfen raporu oyun içinden `/reportlist` komutuyla inceleyin.
+    fields:
+      - name: "📨 Raporlayan"
+        value: |
+          **Oyuncu:** `{reporter}`
+          **UUID:** `{reporter_uuid}`
+        inline: false
+      - name: "🎯 Raporlanan"
+        value: |
+          **Oyuncu:** `{reported}`
+          **UUID:** `{reported_uuid}`
+        inline: false
+      - name: "📝 Sebep"
+        value: |
+          >>> {reason}
+        inline: false
+      - name: "⏰ Zaman"
+        value: "`{timestamp}`"
+        inline: false
+    footer:
+      text: "Areport • Rapor beklemede"
+    timestamp: true

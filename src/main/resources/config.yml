@@ -1,0 +1,66 @@
+#  █████╗ ██████╗ ███████╗██████╗  ██████╗ ██████╗ ████████╗
+# ██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔═══██╗██╔══██╗╚══██╔══╝
+# ███████║██████╔╝█████╗  ██████╔╝██║   ██║██████╔╝   ██║
+# ██╔══██║██╔══██╗██╔══╝  ██╔═══╝ ██║   ██║██╔══██╗   ██║
+# ██║  ██║██║  ██║███████╗██║     ╚██████╔╝██║  ██║   ██║
+# ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝      ╚═════╝ ╚═╝  ╚═╝   ╚═╝
+#
+# Areport | Oyuncu Rapor Sistemi
+# Kodun kullandığı anahtar adlarını değiştirmeyin.
+
+# Discord webhook adresi.
+webhook-url: "https://canary.discord.com/api/webhooks/1513201001493041243/-ZZ43_UYNOElB_JVvlIRYjbmOpo9vsN1Mrs5EsYl4td7W7zNGZvCZiX7JLW-CZxU6Rd1"
+
+# Aynı oyuncunun tekrar rapor gönderebilmesi için beklemesi gereken süre.
+report-cooldown-seconds: 60
+
+# Discord embed/footer veya ilerideki network kullanımları için sunucu etiketi.
+primary-discord-server: "survival"
+
+# GUI sebep kodları. İleride sohbet geçmişi gibi özellikler için kullanılabilir.
+chat-log-reasons:
+  - "HILE"
+  - "KUFUR"
+  - "REKLAM_SPAM"
+  - "DIGER"
+
+# Yetkililere oyun içi rapor bildirimi şablonu.
+in-game-notifications:
+  enabled: true
+  sound: "BLOCK_NOTE_BLOCK_PLING"
+  message:
+    - ""
+    - "&8&l» &c&lAREPORT &8┃ &fYeni bir rapor oluşturuldu."
+    - "&8&l» &7Raporlayan: &a{reporter}"
+    - "&8&l» &7Şüpheli: &c{reported}"
+    - "&8&l» &7Sebep: &e{reason}"
+    - "&8&l» &7Detaylar için: &b/reportlist"
+    - ""
+
+# GUI ve reportlist üzerinde görünecek sebep isimleri.
+report-reason-names:
+  HILE: "Şüpheli Oyun / Hile"
+  KUFUR: "Toksik Davranış / Hakaret"
+  REKLAM_SPAM: "Reklam veya Spam"
+  DIGER: "Diğer Kural İhlali"
+
+# Oyuncu ve yetkili mesajları.
+messages:
+  prefix: "&cAreport &8» "
+  report-success: "&aRaporun alındı! Yetkililer en kısa sürede inceleyecek."
+  cooldown-message: "&cÇok hızlı rapor gönderiyorsun. Lütfen biraz bekle."
+  report-sent: "&aRapor başarıyla sisteme kaydedildi."
+  player-not-found: "&cBu oyuncu bulunamadı veya şu anda çevrimdışı."
+  report-not-found: "&cBu rapor bulunamadı ya da zaten incelenmiş."
+  report-reviewed: "&aRapor incelendi olarak işaretlendi ve aktif listeden kaldırıldı."
+  no-permission: "&cBu işlem için gerekli yetkiye sahip değilsin."
+  cannot-report-self: "&cKendini raporlayamazsın. Güzel denemeydi :)"
+  reload-success: "&aAreport ayarları yenilendi."
+  cooldown: "&cYeni bir rapor göndermek için &e{time} saniye &cbeklemelisin."
+  usage:
+    report: "&cKullanım: /report <oyuncu> [sebep]"
+
+# Rapor durumlarının görünen isimleri.
+status-names:
+  OPEN: "Beklemede"
+  REVIEWED: "İncelendi"
